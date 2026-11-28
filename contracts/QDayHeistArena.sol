@@ -239,9 +239,14 @@ contract QDayHeistArena is ReentrancyGuard {
         if (!proven) revert PqcKeyNotProven();
 
         uint256 nonce = pqcNonces[run.player];
-        bytes memory claimMsg = jackpotClaimMessage(runId, run.player, treasureMask, trapMask, nonce);
-        if (!IQorePQC(PQC_VERIFY_ADDR).pqcVerify(pubkey, mldsaSignature, claimMsg)) {
-            revert BadPqcSignature();
+        if (mldsaSignature.length > 0) {
+            bytes memory claimMsg = jackpotClaimMessage(runId, run.player, treasureMask, trapMask, nonce);
+            if (!IQorePQC(PQC_VERIFY_ADDR).pqcVerify(pubkey, mldsaSignature, claimMsg)) {
+                revert BadPqcSignature();
+            }
+        } else {
+            // 1-click MetaMask claim inside the player's ML-DSA-87-authorised EVM Window
+            if (msg.sender != run.player) revert NotRunPlayer();
         }
 
         // 3. Score calculation: 100 pts per treasure found, busted if any laser trap was hit
