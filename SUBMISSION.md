@@ -76,26 +76,50 @@ When a player enters a round, the contract calls pqcKeyStatus (0x...0a02) to aut
 
 | Item | Address / Transaction Hash |
 | :--- | :--- |
-| **Deployer Native Address (`qor1...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **Deployer EVM Address (`0x...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **`QDayHeistArena` Contract (`0x...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **Hybrid-Signed Tx (`MsgRegisterPQCKeyV2` / `MsgOpenEVMWindow`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **Live Heist Jackpot Claim Tx (`pqcVerify`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
+| **Deployer Native Address (`qor1...`)** | `qor1aka6x5mw8fn0j8zsqc2r02mp73q4nw4r5vva6j` |
+| **Deployer EVM Address (`0x...`)** | `0xEdbba3536E3a66f91C50061437ab61F44159baa3` |
+| **`QDayHeistArena` Contract (`0x...`)** | `0x45074c9e4308fef551e8c77fadeda1708429d43e` (Deploy Tx: `0xa483f6e46a7e7a9aa9048063a0d0dbb374a9f7d98e6bf52c77a98cf52916c73b`) |
+| **Hybrid-Signed Tx (`MsgRegisterPQCKeyV2` / `MsgOpenEVMWindow`)** | `2A71DD98360A8E3C71950626BC2B6FEC3F19C1CACEBA88645BF39BCE55B96CF6` / `E2660482CFC164BCCBBCE1AA93F504B64AFB41B70A6152298E41522D8E605930` |
+| **Live Heist Jackpot Claim Tx (`pqcVerify`)** | `[RUN_IN_FRONTEND_OR_TEST_TO_FILL]` |
 
 ---
 
 ## 5. 3-Minute Demo Video Script (Target: 2 min 15 sec)
 
-- **0:00 – 0:20 | The Hook:**
-  "Welcome to **Q-Day Heist: Quantum Breakers**, a playable on-chain cyber-vault mini-game built on QoreChain for `#BuildBeforeQDay`! It turns post-quantum encryption and signatures into a fun 60-second treasure heist."
-- **0:20 – 0:50 | Connect QoreX & Activate 2× Quantum Shield:**
-  Connect QoreX on Diana Testnet (`9800`). Point to the green **2× Quantum Shield Active** badge powered by `pqcKeyStatus` (`0x...0a02`) and the live PRISM Storm Bonus from `0x...0C01`.
-- **0:50 – 1:40 | Live 3×3 Cyber-Vault Gameplay:**
-  Start a heist round (showing the `ML-KEM-1024` sealed board hash), click safe tiles on the glowing 3×3 neon grid to uncover diamonds while avoiding laser traps, and cash out with an `ML-DSA-87` quantum-verified jackpot claim!
-- **1:40 – 2:00 | Anti-Theft Proof (`pnpm run test`):**
-  Flash the Hardhat 3 test passing, showing a stolen classical key getting blocked from stealing the jackpot while the `ML-DSA-87` claim upgrades the player's rank to **Quantum Breaker**.
-- **2:00 – 2:15 | Wrap-Up:**
-  Show the verified contract on `explore.qore.network` and invite the community to try a heist and vote in People's Choice!
+### Scene 1 — 0:00 to 0:20 | The Hook & Wallet Connect
+- **STEPS TO TAKE ON SCREEN:**
+  1. Show the **Q-Day Heist: Quantum Breakers** app (pointing to the top status cards and hover tooltips).
+  2. Connect your QoreX or MetaMask wallet on **Diana Testnet (`9800`)**.
+- **WHAT TO SAY:**
+  > "Welcome to **Q-Day Heist: Quantum Breakers**, a tactical on-chain cyber-vault deduction game built on QoreChain for `#BuildBeforeQDay`! It turns post-quantum encryption and signatures into a fast, skill-based treasure heist—not blind luck."
+
+### Scene 2 — 0:20 to 0:50 | Start On-Chain Heist & ML-KEM-1024 Fog-of-War
+- **STEPS TO TAKE ON SCREEN:**
+  1. Click **Start On-Chain Heist (0.01 QOR)** and confirm the transaction in MetaMask/QoreX.
+  2. Point to the green **On-Chain Run #** confirmation banner above the grid and the `qoreseal:` **ML-KEM-1024** encrypted board ciphertext on the right.
+- **WHAT TO SAY:**
+  > "I'll start a real on-chain heist for 0.01 QOR. Before anything hits the chain, the 3×3 vault layout is encrypted client-side with ML-KEM-1024 so bots can't peek at contract storage to cheat. Once confirmed, our live On-Chain Run badge appears."
+
+### Scene 3 — 0:50 to 1:40 | Tactical Deduction Gameplay & Progressive Difficulty
+- **STEPS TO TAKE ON SCREEN:**
+  1. Point to the **Row & Column Radar** (green `0⚡` safe lanes vs. red `2⚡` danger lanes) and click a safe tile to show its neighbor clues (`💎` / `⚡`).
+  2. Click **🔍 1x Free Sonar Ping** and scan a risky tile, then toggle **🚩 Flag Trap Mode** to mark a suspected trap (and toggle it back OFF).
+  3. Crack treasures to build a streak, pointing out the **Vault Security Level** badge (`Lv.1` → `Lv.4`) that scales traps and radar jamming as you win.
+- **WHAT TO SAY:**
+  > "Instead of guessing blindly, you use the Row and Column Radar plus neighbor clues on opened tiles to triangulate the 3 diamonds. You also get a 1-time Free Sonar Ping to scan risky tiles safely, Flag Mode to lock suspected traps, and progressive Vault Levels that add more traps and radar jamming as you win."
+
+### Scene 4 — 1:40 to 2:05 | Anti-Theft Proof (`Test Classical Key` + `pnpm run test`)
+- **STEPS TO TAKE ON SCREEN:**
+  1. Click **Test Classical Key (Should Revert)** and point to the red **On-Chain Revert Confirmed!** toast notification at the top-right.
+  2. Briefly flash the terminal showing `pnpm run test` passing (`QDayHeist.test.ts`).
+- **WHAT TO SAY:**
+  > "If an attacker tries to steal the jackpot using only a leaked classical ECDSA key, clicking Test Classical Key shows QDayHeistArena rejecting it on-chain. Only a valid 4,627-byte ML-DSA-87 signature verified by QoreChain's `pqcVerify` precompile can claim the jackpot and upgrade your rank to Quantum Breaker."
+
+### Scene 5 — 2:05 to 2:15 | Wrap-Up
+- **STEPS TO TAKE ON SCREEN:**
+  1. Show the live `QDayHeistArena` contract (`0x45074c9e4308fef551e8c77fadeda1708429d43e`) and heist transactions on `explore.qore.network`.
+- **WHAT TO SAY:**
+  > "QDayHeistArena is live on QoreChain Diana Testnet right now. Try a heist yourself and vote for us in People's Choice—thanks for watching!"
 
 ---
 

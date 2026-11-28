@@ -23,8 +23,8 @@ A fast, playable 3×3 Cyber-Vault treasure mini-game built around **4 unique Qor
 
 | Component | Address |
 | :--- | :--- |
-| **Deployer Native Address (`qor1...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **`QDayHeistArena` Contract (`0x...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
+| **Deployer Native Address (`qor1...`)** | `qor1aka6x5mw8fn0j8zsqc2r02mp73q4nw4r5vva6j` |
+| **`QDayHeistArena` Contract (`0x...`)** | `0x45074c9e4308fef551e8c77fadeda1708429d43e` |
 
 ---
 
